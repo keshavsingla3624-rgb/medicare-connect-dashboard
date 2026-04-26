@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script type="text/javascript" src="/___vscode_livepreview_injected_script"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediCare Connect - Complete Bootstrap Demo | All Units Covered</title>
+  <!-- Bootstrap 5 CSS + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f0f4f9;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0b2b3b, #1c4e70);
+      color: #fff;
+      padding: 20px;
+    }
+    .sec-ttl {
+      font-weight: 700;
+      border-left: 4px solid #0d6efd;
+      padding-left: 10px;
+    }
+    .card {
+      border-radius: 1rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.1) !important;
+    }
+    .border.bg-light {
+      transition: all 0.3s ease-in-out;
+    }
+    .border.bg-light:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .table td, .table th {
+      padding: .9rem;
+      vertical-align: middle;
+    }
+    .table-responsive {
+      min-height: 500px;
+    }
+    .typeahead-suggestions {
+      position: absolute;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      max-height: 200px;
+      overflow-y: auto;
+      width: 100%;
+      display: none;
+    }
+    .typeahead-suggestions div {
+      padding: 8px;
+      cursor: pointer;
+    }
+    .typeahead-suggestions div:hover {
+      background: #eee;
+    }
+    .nav-link.active {
+      background-color: #0d6efd !important;
+      border-radius: 8px;
+      color: white !important;
+    }
+  </style>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavbar" data-bs-root-margin="0px 0px -40%" data-bs-smooth-scroll=
+"true" tabindex="0">
+
+<!-- ========== NAVBAR with SCROLLSPY ========== -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" id="mainNavbar">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#"><i class="bi bi-heart-pulse-fill text-danger me-2"></i>MediCare<span 
+      class="text-info">Connect</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav ms-auto align-items-center gap-2">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#appts">Appointments</a></li>
+        <li class="nav-item"><a class="nav-link" href="#alerts">Alerts</a></li>
+        <li class="nav-item"><a class="nav-link" href="#doctor">Doctor</a></li>
+        <li class="nav-item"><a class="nav-link" href="#records">Records</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">More</a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#about">About Hospital</a></li>
+            <li><a class="dropdown-item" href="#team">Medical Team</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#contact">Contact & Helpline</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <button class="btn btn-outline-danger btn-sm" id="bellTooltip" data-bs-toggle="tooltip" data-bs-placement=
+          "bottom" title="You have 3 unread alerts" onclick="openAlertModal()">
+            <i class="bi bi-bell-fill"></i> <span id="alertCountBadge" class="badge bg-danger ms-1">3</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<div class="hero" id="home">
+  <div class="container-fluid">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb mb-2">
+        <li class="breadcrumb-item"><a href="#" class="text-info">CityCare Hospital</a></li>
+        <li class="breadcrumb-item"><a href="#" class="text-info">Dr. Aman Verma</a></li>
+        <li class="breadcrumb-item active text-white">Patient Dashboard</li>
+      </ol>
+    </nav>
+    <div class="row align-items-center">
+      <div class="col-md-8">
+        <h2 class="fw-bold mb-1">Smart Health Dashboard</h2>
+        <p class="mb-0 text-white-50">Patient: <strong class="text-white">Rajesh Kumar</strong> | ID: <code>#CC-20847
+        </code></p>
+      </div>
+      <div class="col-md-4 text-md-end mt-2 mt-md-0">
+        <span id="liveClock" class="text-info fw-semibold small"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DISMISSIBLE ALERT -->
+<div class="container-fluid px-4 mt-3">
+  <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2" role="alert">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <span><strong>Critical Alert:</strong> BP 158/102 mmHg recorded at 08:30 AM – consult Dr. Aman Verma.</span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+</div>
+
+<!-- 4 STAT CARDS -->
+<section class="container-fluid px-4 mt-3">
+  <div class="row g-3">
+    <div class="col-6 col-md-3"><div class="card border-0 shadow-sm"><div class="card-body d-flex align-items-center 
+      gap-3"><div class="bg-danger bg-opacity-10 text-danger rounded-3 p-3 fs-4"><i class="bi bi-heart-fill"></i>
+      </div><div><div class="fs-5 fw-bold">88 <small>bpm</small></div><small class="text-muted">Heart Rate</small>
+      <br><span class="badge bg-warning text-dark">Elevated</span></div></div></div></div>
+
+    <div class="col-6 col-md-3"><div class="card border-0 shadow-sm"><div class="card-body d-flex align-items-center 
+      gap-3"><div class="bg-primary bg-opacity-10 text-primary rounded-3 p-3 fs-4"><i class="bi bi-activity"></i>
+      </div><div><div class="fs-5 fw-bold">158/102 <small>mmHg</small></div><small class="text-muted">BP</small><br>
+      <span class="badge bg-danger">Critical</span></div></div></div></div>
+
+    <div class="col-6 col-md-3"><div class="card border-0 shadow-sm"><div class="card-body d-flex align-items-center 
+      gap-3"><div class="bg-success bg-opacity-10 text-success rounded-3 p-3 fs-4"><i class="bi bi-thermometer-half">
+      </i></div><div><div class="fs-5 fw-bold">98.4 <small>°F</small></div><small class="text-muted">Temp</small><br>
+      <span class="badge bg-success">Normal</span></div></div></div></div>
+
+    <div class="col-6 col-md-3"><div class="card border-0 shadow-sm"><div class="card-body d-flex align-items-center gap-3"><div class="bg-info bg-opacity-10 text-info rounded-3 p-3 fs-4"><i class="bi bi-lungs-fill"></i></div><div><div class="fs-5 fw-bold">97 <small>%</small></div><small class="text-muted">SpO₂</small><br><span class="badge bg-success">Normal</span></div></div></div></div>
+  </div>
+</section>
+
+<!-- APPOINTMENTS + HEALTH MONITOR (Toggleable Tabs without graphs) -->
+<section class="container-fluid px-4 mt-4" id="appts">
+  <div class="row g-4">
+    <div class="col-12 col-lg-7">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center">
+          <h6 class="sec-ttl mb-0"><i class="bi bi-calendar-check text-primary me-2"></i>Appointments <span id=
+            "apptCountBadge" class="badge bg-primary">2</span></h6>
+          <div class="btn-group btn-group-sm mt-2 mt-sm-0">
+            <button class="btn btn-outline-primary active" data-filter="all">All</button>
+            <button class="btn btn-outline-primary" data-filter="upcoming">Upcoming</button>
+            <button class="btn btn-outline-primary" data-filter="done">Done</button>
+          </div>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light"><tr><th>Date/Time</th><th>Doctor</th><th>Type</th><th>Status</th><th>Action
+
+              </th></tr></thead>
+              <tbody id="appointmentsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+          <ul class="pagination pagination-sm mb-0" id="paginationControls"></ul>
+          <!-- BUTTON WITH DROPDOWN (split button) -->
+          <div class="btn-group">
+            <button class="btn btn-primary btn-sm" onclick="openBookModal()"><i class="bi bi-plus-circle me-1"></i>
+              Book</button>
+            <button type="button" class="btn btn-primary btn-sm dropdown-toggle dropdown-toggle-split" data-bs-toggle=
+            "dropdown" aria-expanded="false">
+              <span class="visually-hidden">Toggle Dropdown</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" onclick="openBookModal()">📅 Book New Appointment</a></li>
+              <li><a class="dropdown-item" href="#" onclick="showToastMsg('View schedule demo')">📋 View Schedule</a>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#" onclick="showToastMsg('Cancel request sent')">❌ Cancel Request
+              </a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-5">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white">
+          <h6 class="sec-ttl mb-0"><i class="bi bi-graph-up text-danger me-2"></i>Health Trends (Toggleable Tabs)
+          </h6>
+        </div>
+        <div class="card-body">
+          <!-- TOGGLEABLE TABS (Unit V) - Graphs removed, replaced with simple data display -->
+          <ul class="nav nav-pills mb-3 justify-content-center" id="healthTab" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#bpTab" type="button" role="tab">
+                BP Monitor</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#hrTab" type="button" role="tab">
+                Heart Rate</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#glucoseTab" type="button" role="tab">
+                Glucose</button>
+            </li>
+          </ul>
+          <div class="tab-content mt-2 text-center">
+            <div class="tab-pane fade show active" id="bpTab" role="tabpanel">
+              <div class="p-4 bg-light rounded-3">
+                <i class="bi bi-heart-pulse-fill fs-1 text-danger"></i>
+                <h4 class="mt-2">158 / 102 mmHg</h4>
+                <p class="text-muted">Systolic / Diastolic (Critical)</p>
+                <span class="badge bg-danger">High Risk</span>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="hrTab" role="tabpanel">
+              <div class="p-4 bg-light rounded-3">
+                <i class="bi bi-heart-fill fs-1 text-warning"></i>
+                <h4 class="mt-2">88 bpm</h4>
+                <p class="text-muted">Resting Heart Rate</p>
+                <span class="badge bg-warning text-dark">Elevated</span>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="glucoseTab" role="tabpanel">
+              <div class="p-4 bg-light rounded-3">
+                <i class="bi bi-droplet-fill fs-1 text-info"></i>
+                <h4 class="mt-2">116 mg/dL</h4>
+                <p class="text-muted">Fasting Glucose</p>
+                <span class="badge bg-success">Normal Range</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3">
+            <div class="d-flex justify-content-between small"><span>BP Risk Level</span><span class="text-danger 
+              fw-bold">79%</span></div>
+            <div class="progress mb-2" style="height:6px"><div class="progress-bar bg-danger" style="width:79%">
+            </div></div>
+            <div class="d-flex justify-content-between small"><span>Heart Rate Stability</span><span class=
+              "text-warning fw-bold">62%</span></div>
+            <div class="progress" style="height:6px"><div class="progress-bar bg-warning" style="width:62%"></div>
+          </div>
+          </div>
+          <hr>
+          <!-- POPOVER -->
+          <button type="button" class="btn btn-outline-info btn-sm w-100 mb-3" id="popoverBtn" data-bs-toggle=
+          "popover" data-bs-placement="top" data-bs-title="Bootstrap Popover" data-bs-content="Popover plugin: click 
+          to show extra information!">
+            <i class="bi bi-info-circle-fill me-1"></i> Click for Popover Demo
+          </button>
+          <!-- TYPEAHEAD -->
+          <label class="form-label small fw-bold">🔍 Typeahead: Search Doctor</label>
+          <div style="position: relative;">
+            <input type="text" id="doctorTypeahead" class="form-control form-control-sm" placeholder=
+            "Type 'Dr.' or 'Cardio'..." autocomplete="off">
+            <div id="typeaheadSuggestions" class="typeahead-suggestions"></div>
+          </div>
+          <small class="text-muted">Try: Dr., Cardio, Neuro, Ortho</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALERTS + QUICK ACTIONS (spinner present) -->
+<section class="container-fluid px-4 mt-4" id="alerts">
+  <div class="row g-4">
+    <div class="col-12 col-md-8">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white"><h6 class="sec-ttl mb-0"><i class="bi bi-bell-fill text-warning me-2">
+        </i>Active Alerts <span id="activeAlertBadge" class="badge bg-danger ms-1">3</span></h6></div>
+
+        <div class="card-body">
+          <div class="p-3 mb-3 border border-danger rounded-3 bg-danger bg-opacity-10"><i class="bi bi-exclamation-
+            octagon-fill text-danger me-2"></i><strong>BP Critical</strong> <span class="badge bg-danger ms-2">High
+            </span><p class="mb-0 mt-1 small">BP 158/102 mmHg - immediate follow-up needed.</p></div>
+
+          <div class="p-3 mb-3 border border-warning rounded-3 bg-warning bg-opacity-10"><i class="bi bi-capsule-fill text-warning me-2"></i><strong>Medication Reminder</strong> <span class="badge bg-warning text-dark">Medium</span><p class="mb-0 mt-1 small">Amlodipine 5mg due at 09:00 AM. <button class="btn btn-sm btn-warning ms-2" onclick="markMedicineTaken(this)">Mark Taken</button></p></div>
+          <div class="p-3 border border-info rounded-3 bg-info bg-opacity-10"><i class="bi bi-info-circle-fill text-info me-2"></i><strong>Appointment Reminder</strong> <span class="badge bg-info text-dark">Info</span><p class="mb-0 mt-1 small">Dr. Aman Verma – Apr 20 at 10:30 AM (Cardiology).</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-4">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white"><h6 class="sec-ttl mb-0"><i class="bi bi-lightning-fill me-2"></i>
+          Quick Actions</h6></div>
+
+        <div class="card-body d-flex flex-column gap-2">
+          <button class="btn btn-danger w-100" onclick="emergencyCall()"><i class="bi bi-telephone-fill me-2"></i>
+            Emergency 108</button>
+          <button class="btn btn-primary w-100" onclick="openBookModal()"><i class="bi bi-calendar-plus me-2"></i>
+            Book Appointment</button>
+          <button class="btn btn-outline-success w-100" onclick="simulateUpload()"><i class="bi bi-upload me-2"></i>
+            Upload Report</button>
+          <button class="btn btn-outline-info w-100" onclick="requestPrescriptionSimple()"><i class="bi bi-capsule 
+            me-2"></i>Request Prescription</button>
+          <hr>
+          <div class="text-muted small d-flex align-items-center gap-2">
+            <div class="spinner-border spinner-border-sm text-success" role="status"></div>
+            Live monitoring active
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTOR + CAROUSEL -->
+<section class="container-fluid px-4 mt-4" id="doctor">
+  <div class="row g-4">
+    <div class="col-12 col-md-4">
+      <div class="card border-0 shadow-sm text-center h-100">
+        <div class="card-body">
+          <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex p-3 mb-3"><i class="bi 
+            bi-person-badge-fill fs-1 text-primary"></i></div>
+          <h5 class="fw-bold">Dr. Aman Verma</h5>
+          <p class="text-muted">Senior Cardiologist | MBBS, MD</p>
+          <span class="badge bg-primary">15+ Years</span> <span class="badge bg-success">4.9 ★</span>
+          <hr><p class="small text-start"><i class="bi bi-geo-alt"></i> CityCare Hospital, Delhi</p><p class=
+          "small text-start"><i class="bi bi-telephone"></i> +91-98765-43210</p>
+          <button class="btn btn-outline-primary btn-sm w-100 mt-2" onclick="showSpecialties()">View Specialties
+          </button>
+          <div id="specialtyText" class="alert alert-info small mt-2 d-none">Hypertension · Arrhythmia · 
+            Preventive Cardiology</div>
+          <button class="btn btn-primary btn-sm w-100 mt-2" onclick="quickBookDoctor()">Book with Dr. Verma</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-md-8">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-header bg-white"><h6 class="sec-ttl mb-0"><i class="bi bi-images me-2"></i>Hospital & Campus
+        </h6></div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-6"><div class="border bg-light text-center p-2 rounded-3"><i class="bi bi-building fs-1 
+              text-primary"></i><p class="fw-bold mb-0 mt-1">CityCare Main Block</p><img src=
+              "https://placehold.co/400x200/e9f0f5/1e466e?text=CityCare+Hospital" class="img-fluid rounded-3 mt-2" 
+              style="max-height:130px; object-fit:cover;"></div></div>
+
+            <div class="col-6"><div class="border bg-light text-center p-2 rounded-3"><i class="bi bi-heart-pulse 
+              fs-1 text-danger"></i><p class="fw-bold mb-0 mt-1">Cardiac ICU</p><img src=
+              "https://placehold.co/400x200/fdecec/a51b1b?text=Cardiac+Care" class="img-fluid rounded-3 mt-2" 
+              style="max-height:130px; 
+              object-fit:cover;"></div></div>
+          </div>
+
+<div id="healthCarousel" class="carousel slide mt-4" data-bs-ride="carousel">
+  
+  <!-- INDICATORS (optional but good for viva) -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#healthCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#healthCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#healthCarousel" data-bs-slide-to="2"></button>
+  </div>
+
+  <div class="carousel-inner rounded-3">
+    <!-- IMAGE 1 -->
+    <div class="carousel-item active">
+      <img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc" 
+           class="d-block w-100 rounded-3" 
+           style="height:250px; object-fit:cover;">
+      <div class="carousel-caption bg-dark bg-opacity-50 rounded">
+        <h6>Stay Hydrated</h6>
+        <p class="small">Drink 8 glasses daily</p>
+      </div>
+    </div>
+
+    <!-- IMAGE 2 -->
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438" 
+           class="d-block w-100 rounded-3" 
+           style="height:250px; object-fit:cover;">
+      <div class="carousel-caption bg-dark bg-opacity-50 rounded">
+        <h6>Exercise Daily</h6>
+        <p class="small">30 min walk helps heart</p>
+      </div>
+    </div>
+
+    <!-- IMAGE 3 -->
+    <div class="carousel-item">
+      <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85" 
+           class="d-block w-100 rounded-3" 
+           style="height:250px; object-fit:cover;">
+      <div class="carousel-caption bg-dark bg-opacity-50 rounded">
+        <h6>Quality Sleep</h6>
+        <p class="small">7-8 hours daily</p>
+      </div>
+    </div>
+</div>
+
+  <!-- CONTROLS -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#healthCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon bg-dark rounded-circle"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#healthCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon bg-dark rounded-circle"></span>
+  </button>
+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDICAL RECORDS + ACCORDION (API Response removed) -->
+<section class="container-fluid px-4 mt-4" id="records">
+  <div class="row g-4">
+    <div class="col-12 col-lg-7">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white"><h6 class="sec-ttl mb-0"><i class="bi bi-folder2-open text-success me-2">
+        </i>Medical Records</h6></div>
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-4">
+              <div class="border bg-light text-center p-2 rounded-3" onclick="viewReportDemo('Blood Report')">
+                <i class="bi bi-file-earmark-medical fs-1 text-danger"></i>
+                <div>Blood Report<br><small>Apr 10, 2025</small></div>
+                <button class="btn btn-sm btn-outline-secondary mt-1">View</button>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="border bg-light text-center p-2 rounded-3" onclick="viewReportDemo('ECG Report')">
+                <i class="bi bi-heart-pulse fs-1 text-primary"></i>
+                <div>ECG Report<br><small>Apr 10, 2025</small></div>
+                <button class="btn btn-sm btn-outline-secondary mt-1">View</button>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="border bg-light text-center p-2 rounded-3" onclick="viewReportDemo('Chest X-Ray')">
+                <i class="bi bi-lungs fs-1 text-info"></i>
+                <div>Chest X-Ray<br><small>Mar 28, 2025</small></div>
+                <button class="btn btn-sm btn-outline-secondary mt-1">View</button>
+              </div>
+            </div>
+          </div>
+          <!-- View All Reports button with tooltip -->
+          <div class="mt-4 text-center">
+            <button class="btn btn-outline-success btn-sm" data-bs-toggle="tooltip" data-bs-placement="top" title=
+            "View all uploaded medical reports" onclick="viewAllReports()"><i class="bi bi-folder-symlink-fill me-1">
+            </i> View All Reports</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-5">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white"><h6 class="sec-ttl mb-0"><i class="bi bi-capsule me-2"></i>Medications 
+          (Accordion)</h6></div>
+        <div class="accordion accordion-flush" id="medsAccordion">
+          <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" data-bs-toggle=
+            "collapse" data-bs-target="#med1">Amlodipine 5mg (BP)</button></h2><div id="med1" class="accordion-collapse 
+            collapse show"><div class="accordion-body small">Once daily morning · Controls hypertension</div></div>
+          </div>
+
+          <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" 
+            data-bs-toggle="collapse" data-bs-target="#med2">Atorvastatin 10mg</button></h2><div id="med2" class=
+            "accordion-collapse collapse"><div class="accordion-body small">Nighttime · Cholesterol management</div>
+          </div></div>
+
+          <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" 
+            data-bs-toggle="collapse" data-bs-target="#med3">Metoprolol 25mg</button></h2><div id="med3" class=
+            "accordion-collapse collapse"><div class="accordion-body small">Twice daily · Heart rate control</div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT + TEAM + CONTACT -->
+<section class="container-fluid px-4 mt-4" id="about">
+  <div class="card border-0 shadow-sm p-3"><div class="row align-items-center"><div class="col-md-6"><h5>
+    🏥 CityCare Hospital <span class="badge bg-primary">NABH Accredited</span></h5><p class="lead"><mark>
+      Multi-specialty</mark> with 200+ specialists & 24/7 emergency.</p><div class="d-flex gap-4"><div><strong>200+
+      </strong><br>Doctors</div><div><strong>500</strong><br>Beds</div><div><strong>50K+</strong><br>Patients/yr
+      </div></div></div><div class="col-md-6 text-center"><i class="bi bi-hospital display-1 text-primary"></i>
+        <p class="mt-2">Connaught Place, New Delhi</p></div></div></div>
+</section>
+
+<section class="container-fluid px-4 mt-3" id="team">
+  <div class="card border-0 shadow-sm"><div class="card-body"><h6 class="sec-ttl"><i class="bi bi-person-badge"></i> 
+    Our Medical Team</h6><div></div> 
+    class="d-flex flex-nowrap overflow-auto gap-3 mt-2" id="teamSimple"></div></div></div>
+</section>
+
+<section class="container-fluid px-4 mb-4" id="contact">
+  <div class="card border-0 shadow-sm bg-dark text-white"><div class="card-body"><div class="row text-center"><div 
+    class="col-md-4"><i class="bi bi-telephone-fill fs-1 text-danger"></i><h6>Emergency</h6><h4 class="fw-bold">108
+    </h4></div><div class="col-md-4"><i class="bi bi-geo-alt-fill fs-1 text-primary"></i><h6>Location</h6><p class=
+      "small">Connaught Place, Delhi</p></div><div class="col-md-4"><i class="bi bi-envelope-fill fs-1 text-success">
+      </i><h6>Helpdesk</h6><p class="small">info@citycarehosp.in</p></div></div></div></div>
+</section>
+
+<!-- MODALS + TOAST -->
+<div class="modal fade" id="bookApptModal"><div class="modal-dialog"><div class="modal-content"><div class="modal-
+  header bg-primary text-white"><h5>Book Appointment</h5><button class="btn-close" data-bs-dismiss="modal"></button>
+</div><div class="modal-body"><input type="date" id="apptDate" class="form-control mb-2"><input type="time" id=
+  "apptTime" class="form-control mb-2"><select id="apptDoctor" class="form-select"><option>Dr. Aman Verma 
+    (Cardiology)</option><option>Dr. Priya Singh (General)</option><option>Dr. Rahul Das (Pathology)</option>
+    <option>Dr. Neha Arora (Neurology)</option><option>Dr. Suresh Nair (Orthopedics)</option></select><textarea 
+    class="form-control mt-2" placeholder="Symptoms" rows="2"></textarea></div><div class="modal-footer"><button 
+      class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick=
+      "addNewAppointment()">Confirm</button></div></div></div></div>
+
+<div class="modal fade" id="alertModalCenter"><div class="modal-dialog"><div class="modal-content"><div class=
+  "modal-header bg-danger text-white"><h5>Health Alerts</h5><button class="btn-close" data-bs-dismiss="modal">
+  </button></div><div class="modal-body"><p>⚠️ BP Critical | 💊 Medication Due | 📅 Appointment Reminder</p>
+  </div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Close</button><button 
+    class="btn btn-danger" onclick="acknowledgeAlerts()">Acknowledge All</button></div></div></div></div>
+
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index:1100"><div id="simpleToast" class="toast bg-dark 
+  text-white"><div class="toast-body" id="toastMsg"></div></div></div>
+<footer class="text-center py-3 text-muted small border-top bg-white">MediCare Connect © 2025 CityCare Hospital | 
+  Built with Bootstrap 5 | <i class="bi bi-github"></i> GitHub</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// DATA & STATE
+let a=[{id:1,dt:"Apr 20, 10:30 AM",doc:"Dr. Aman Verma",t:"Cardiology",s:"upcoming"},
+{id:2,dt:"Apr 25, 2:00 PM",doc:"Dr. Priya Singh",t:"General",s:"upcoming"},
+{id:3,dt:"Apr 10, 11:00 AM",doc:"Dr. Aman Verma",t:"Cardiology",s:"done"},
+{id:4,dt:"Mar 28, 9:00 AM",doc:"Dr. Rahul Das",t:"Lab",s:"done"},
+{id:5,dt:"May 5, 4:00 PM",doc:"Dr. Neha Arora",t:"Neurology",s:"upcoming"},
+{id:6,dt:"May 12, 11:30 AM",doc:"Dr. Suresh Nair",t:"Orthopedics",s:"upcoming"},
+{id:7,dt:"Apr 20, 10:30 AM",doc:"Dr. Aman Verma",t:"Cardiology",s:"upcoming"},
+{id:8,dt:"Mar 28, 9:00 AM",doc:"Dr. Rahul Das",t:"Lab",s:"done"},
+{id:9,dt:"Apr 25, 2:00 PM",doc:"Dr. Priya Singh",t:"General",s:"upcoming"},
+{id:10,dt:"May 5, 4:00 PM",doc:"Dr. Neha Arora",t:"Neurology",s:"upcoming"},
+{id:11,dt:"Mar 28, 9:00 AM",doc:"Dr. Rahul Das",t:"Lab",s:"done"},
+{id:12,dt:"Apr 10, 11:00 AM",doc:"Dr. Aman Verma",t:"Cardiology",s:"done"}];
+let f="all",p=1,r=8;
+const toast=m=>{let t=document.getElementById("simpleToast");document.getElementById("toastMsg").innerText=m;bootstrap.Toast.getOrCreateInstance(t,{delay:2000}).show();};
+const hideModal=id=>{let m=bootstrap.Modal.getInstance(document.getElementById(id));if(m)m.hide();};
+const showModal=id=>new bootstrap.Modal(document.getElementById(id)).show();
+
+// RENDER APPOINTMENTS & PAGINATION
+function render(){
+  let x=a.filter(v=>f=="all"?true:v.s===f);
+  let pg=Math.ceil(x.length/r);
+  if(p>pg)p=pg||1;
+  let d=x.slice((p-1)*r,p*r);
+  document.getElementById("appointmentsTableBody").innerHTML=d.length?d.map(v=>`<tr><td><strong>${v.dt}</strong></td><td>${v.doc}</td><td>${v.t}</td><td><span class="badge ${v.s==='upcoming'?'bg-warning text-dark':'bg-success'}">${v.s.toUpperCase()}</span></td><td>${v.s==='upcoming'?`<button class="btn btn-sm btn-outline-danger" onclick="cancel(${v.id})">Cancel</button>`:'<span class="text-muted">Completed</span>'}</td></tr>`).join(''):'<td><td colspan="5" class="text-center">No appointments</td></tr>';
+  document.getElementById("apptCountBadge").innerText=a.filter(v=>v.s==='upcoming').length;
+  let nav=document.getElementById("paginationControls");
+  if(pg<=1){nav.innerHTML='<li class="page-item disabled"><a class="page-link">« Prev</a></li><li class="page-item active"><a class="page-link">1</a></li><li class="page-item disabled"><a class="page-link">Next »</a></li>';return;}
+  let h=`<li class="page-item ${p===1?'disabled':''}"><a class="page-link" href="#" onclick="change('prev');return false;">« Prev</a></li>`;
+  for(let i=1;i<=pg;i++)h+=`<li class="page-item ${p===i?'active':''}" onclick="change(${i});return false;"><a class="page-link" href="#">${i}</a></li>`;
+  h+=`<li class="page-item ${p===pg?'disabled':''}"><a class="page-link" href="#" onclick="change('next');return false;">Next »</a></li>`;
+  nav.innerHTML=h;
+}
+
+function change(d){d==='prev'?p--:d==='next'?p++:p=d;render();}
+function cancel(id){let v=a.find(v=>v.id===id);if(v&&v.s==='upcoming'){v.s='cancelled';render();toast("Cancelled.");}}
+function addNewAppointment(){let dt=document.getElementById("apptDate").value,tm=document.getElementById("apptTime").value,d=document.getElementById("apptDoctor").value;if(!dt||!tm)return alert("Select date/time");a.unshift({id:Date.now(),dt:new Date(dt).toLocaleDateString('en-IN',{month:'short',day:'numeric'})+", "+tm,doc:d,t:"Consultation",s:"upcoming"});f="all";p=1;render();hideModal("bookApptModal");toast("Appointment booked!");}
+function openBookModal(){showModal("bookApptModal");}
+function openAlertModal(){showModal("alertModalCenter");}
+function acknowledgeAlerts(){document.getElementById("alertCountBadge").innerText="0";document.getElementById("activeAlertBadge").innerText="0";toast("Alerts acknowledged");hideModal("alertModalCenter");}
+function markMedicineTaken(btn){btn.innerText="✓ Taken";btn.disabled=true;toast("Medication recorded.");}
+function emergencyCall(){toast("📞 Emergency 108 - Ambulance dispatched.");}
+function simulateUpload(){toast("📄 Upload ready (PDF/Image)");}
+function requestPrescriptionSimple(){toast("Prescription request sent.");}
+function showSpecialties(){document.getElementById("specialtyText").classList.toggle("d-none");}
+function quickBookDoctor(){openBookModal();}
+function viewReportDemo(name){toast(`Opening ${name} - demo report.`);}
+function viewAllReports(){toast("📁 Showing all medical reports (demo).");}
+
+// FILTER BUTTONS
+document.querySelectorAll('.btn-group .btn').forEach(btn=>btn.addEventListener('click',function(){document.querySelectorAll('.btn-group .btn').forEach(b=>b.classList.remove('active'));this.classList.add('active');f=this.getAttribute('data-filter');p=1;render();}));
+
+// TEAM GRID
+document.getElementById("teamSimple").innerHTML=["Dr. Aman Verma (Cardio)","Dr. Priya Singh (General)","Dr. Rahul Das (Path)","Dr. Neha Arora (Neuro)","Dr. Suresh Nair (Ortho)"].map(d=>`<div style="width:20%;"><div class="border rounded p-2 text-center"><i class="bi bi-person-circle fs-3"></i><div class="fw-bold">${d}</div></div></div>`).join('');
+
+// CLOCK
+setInterval(()=>document.getElementById("liveClock").innerText=new Date().toLocaleString(),1000);
+
+// POPOVER & TOOLTIPS
+new bootstrap.Popover(document.getElementById('popoverBtn'),{trigger:'click'});
+document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el=>new bootstrap.Tooltip(el));
+
+// TYPEAHEAD
+let ta=document.getElementById("doctorTypeahead"),sg=document.getElementById("typeaheadSuggestions");
+ta.addEventListener("input",function(){let q=this.value.toLowerCase();if(q.length<1){sg.style.display="none";return;}let f=["Dr. Aman Verma (Cardiology)","Dr. Priya Singh (General Medicine)","Dr. Rahul Das (Pathology)","Dr. Neha Arora (Neurology)","Dr. Suresh Nair (Orthopedics)"].filter(d=>d.toLowerCase().includes(q));sg.innerHTML=f.map(s=>`<div onclick="ta.value='${s}';sg.style.display='none';toast('Selected ${s}')">${s}</div>`).join('');sg.style.display=f.length?"block":"none";});
+document.addEventListener("click",e=>{if(e.target!==ta)sg.style.display="none";});
+
+// INIT
+render();
+</script>
+</body>
+</html>
